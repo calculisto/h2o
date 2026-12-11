@@ -3,6 +3,7 @@
 #include "detail/value.hpp"
 #include <calculisto/root_finding/root_finding.hpp>
 #include <concepts>
+#include <stdexcept>
 
     namespace
 calculisto::thermodynamics::h2o::zhang_duan_2005_inverse
@@ -17,22 +18,29 @@ calculisto::thermodynamics::h2o::zhang_duan_2005_inverse
         namespace
     info = calculisto::root_finding::info;
 
-// The density (kg/m3) and the molar volume (m3/mol) at pressure P (Pa) and
-// temperature T (K), on the liquid branch of the isotherm, where the pressure
-// rises with the density: from the minimum of the loop below about 700 K (or
-// from zero density above) to a maximum at high density (1567 kg/m3 at
-// 273.15 K, more at higher temperatures), beyond which the pressure decreases,
-// with no physical meaning. The root is bracketed on that branch, starting
-// from 1200 kg/m3 (on it from 186 to 6000 K), then found by Brent's method,
-// with the given options and info: the info counts every evaluation of the
-// pressure, including those of the bracketing. Throws no_liquid_root_e where
-// the branch doesn't reach P: above its maximum at low temperatures (e.g.
-// above 2.5 GPa at 273.15 K), and below the minimum of the loop, where only
-// a vapour exists (between about 600 and 700 K, up to a few MPa). The model
-// is meant for 273.15 K and 100 MPa to 2000 K and 20 GPa.
+// The liquid branch of the isotherm doesn't reach the pressure: with the
+// pressure and the temperature, in the type of the computation.
+    template <class Value>
     struct
 no_liquid_root_e
-{};
+    : std::runtime_error
+{
+    no_liquid_root_e (
+          Value const& pressure_value
+        , Value const& temperature_value
+    )
+        : std::runtime_error {
+              "zhang_duan_2005_inverse::density_pt: the liquid branch of the"
+              " isotherm doesn't reach the pressure"
+          }
+        , pressure { pressure_value }
+        , temperature { temperature_value }
+    {}
+        Value
+    pressure;
+        Value
+    temperature;
+};
 
     namespace
 detail
@@ -95,7 +103,7 @@ detail
         near = value_t { 1200 };
         if (not (slope (near) > 0))
         {
-            throw no_liquid_root_e {};
+            throw no_liquid_root_e <value_t> { pressure, temperature };
         }
         if (f (near) < 0)
         {
@@ -109,7 +117,10 @@ detail
                     maximum = branch_end (near, far);
                     if (not (f (maximum) > 0))
                     {
-                        throw no_liquid_root_e {};
+                        throw no_liquid_root_e <value_t> {
+                              pressure
+                            , temperature
+                        };
                     }
                     return liquid_bracket_t <value_t> { near, maximum, count };
                 }
@@ -132,7 +143,10 @@ detail
                     minimum = branch_end (far, near);
                     if (not (f (minimum) < 0))
                     {
-                        throw no_liquid_root_e {};
+                        throw no_liquid_root_e <value_t> {
+                              pressure
+                            , temperature
+                        };
                     }
                     return liquid_bracket_t <value_t> { minimum, near, count };
                 }
@@ -143,10 +157,23 @@ detail
                 near = far;
             }
         }
-        throw no_liquid_root_e {};
+        throw no_liquid_root_e <value_t> { pressure, temperature };
     }
 } // namespace detail
 
+// The density (kg/m3) and the molar volume (m3/mol) at pressure P (Pa) and
+// temperature T (K), on the liquid branch of the isotherm, where the pressure
+// rises with the density: from the minimum of the loop below about 700 K (or
+// from zero density above) to a maximum at high density (1567 kg/m3 at
+// 273.15 K, more at higher temperatures), beyond which the pressure decreases,
+// with no physical meaning. The root is bracketed on that branch, starting
+// from 1200 kg/m3 (on it from 186 to 6000 K), then found by Brent's method,
+// with the given options and info: the info counts every evaluation of the
+// pressure, including those of the bracketing. Throws no_liquid_root_e where
+// the branch doesn't reach P: above its maximum at low temperatures (e.g.
+// above 2.5 GPa at 273.15 K), and below the minimum of the loop, where only
+// a vapour exists (between about 600 and 700 K, up to a few MPa). The model
+// is meant for 273.15 K and 100 MPa to 2000 K and 20 GPa.
     template <
           info_tag_t InfoTag = info::tag::none
         , std::floating_point Pressure

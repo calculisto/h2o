@@ -4,6 +4,7 @@
 #include <calculisto/h2o/zhang_duan_2005_inverse.hpp>
 #include <cmath>
 #include <limits>
+#include <utility>
 #include <vector>
     using namespace calculisto::thermodynamics::h2o::zhang_duan_2005;
     using namespace calculisto::thermodynamics::h2o::zhang_duan_2005_inverse;
@@ -980,7 +981,7 @@ TEST_CASE("zhang_duan_2005 liquid branch")
                     <= 16 * limits::epsilon () * (density * slope + pressure)
                 );
             }
-            catch (no_liquid_root_e const&)
+            catch (no_liquid_root_e <double> const&)
             {
                 // Above the maximum of the branch, at low temperatures.
                 CHECK(temperature < 500.);
@@ -989,10 +990,46 @@ TEST_CASE("zhang_duan_2005 liquid branch")
     }
     // Above the maximum of the branch at 273.15 K (2.5 GPa), and below the
     // minimum of the loop at 650 K, where only a vapour exists.
-    CHECK_THROWS_AS(density_pt (3.2e9, 273.15), no_liquid_root_e);
-    CHECK_THROWS_AS(density_pt (2e10, 273.15), no_liquid_root_e);
-    CHECK_THROWS_AS(density_pt (1e6, 650.), no_liquid_root_e);
-    CHECK_THROWS_AS(molar_volume_pt (3.2e9, 273.15), no_liquid_root_e);
+        using
+    no_root_t = no_liquid_root_e <double>;
+    CHECK_THROWS_AS(density_pt (3.2e9, 273.15), no_root_t);
+    CHECK_THROWS_AS(density_pt (2e10, 273.15), no_root_t);
+    CHECK_THROWS_AS(density_pt (1e6, 650.), no_root_t);
+    CHECK_THROWS_AS(molar_volume_pt (3.2e9, 273.15), no_root_t);
+    // A std::runtime_error, with a message naming the function, and the
+    // pressure and the temperature, in the type of the computation (at least
+    // double).
+    CHECK_THROWS_WITH_AS(
+          density_pt (3.2e9, 273.15)
+        , "zhang_duan_2005_inverse::density_pt: the liquid branch of the"
+          " isotherm doesn't reach the pressure"
+        , std::runtime_error
+    );
+    CHECK_THROWS_AS(density_pt (3.2e9f, 273.15f), no_root_t);
+    CHECK_THROWS_AS(
+          density_pt (3.2e9, 273.15l)
+        , no_liquid_root_e <long double>
+    );
+    // Where 1200 kg/m3 isn't on the branch (below 186 K), above the maximum
+    // of the branch, below the minimum of the loop.
+    for (auto const [pressure, temperature]: {
+          std::pair { 1e8, 150. }
+        , std::pair { 3.2e9, 273.15 }
+        , std::pair { 1e6, 650. }
+    }){
+        CAPTURE(pressure);
+        CAPTURE(temperature);
+        try
+        {
+            density_pt (pressure, temperature);
+            FAIL("no exception");
+        }
+        catch (no_root_t const& e)
+        {
+            CHECK(e.pressure == pressure);
+            CHECK(e.temperature == temperature);
+        }
+    }
     // The info counts the evaluations of the bracketing too: those of
     // Brent's method on the bracket, plus those that found it.
         auto const

@@ -2,7 +2,19 @@
 #include <concepts>
 #include <cmath>
 
+// Equation of state of water of Zhang and Duan (2005) (eqs. 9 to 12 and
+// Table 5 of the paper): the compressibility factor Z = P V / (R T), a virial
+// form in the reduced volume and temperature, with its own critical
+// temperature (647.25 K), critical volume (55.9480373 cm3/mol) and gas
+// constant (83.14467 cm3 bar/K/mol). Fitted to molecular dynamics simulations
+// and to the experimental data of the liquid, from 273.15 K and 100 MPa to
+// about 2000 K and 20 GPa.
+//
+// Z. Zhang and Z. Duan (2005), Prediction of the PVT properties of water over
+// wide range of temperatures and pressures from molecular dynamics
+// simulation, Phys. Earth Planet. Inter. 149, 335,
 // https://doi.org/10.1016/j.pepi.2004.11.003
+
     namespace
 calculisto::thermodynamics::h2o::zhang_duan_2005
 {

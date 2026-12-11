@@ -11,7 +11,7 @@
 // J. W. Johnson and D. Norton (1991), Am. J. Sci. 291, 541,
 // https://doi.org/10.2475/ajs.291.6.541
 // J. W. Johnson, E. H. Oelkers and H. C. Helgeson (1992), Computers &
-// Geosciences 18, 899.
+// Geosciences 18, 899, https://doi.org/10.1016/0098-3004(92)90029-Q
 
     namespace
 calculisto::thermodynamics::h2o::johnson_norton_1991

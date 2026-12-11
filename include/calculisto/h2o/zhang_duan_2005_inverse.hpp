@@ -5,6 +5,14 @@
 #include <concepts>
 #include <stdexcept>
 
+// The density and the molar volume of the equation of state of water of
+// Zhang and Duan (2005) (zhang_duan_2005.hpp), at pressure and temperature.
+//
+// Z. Zhang and Z. Duan (2005), Prediction of the PVT properties of water over
+// wide range of temperatures and pressures from molecular dynamics
+// simulation, Phys. Earth Planet. Inter. 149, 335,
+// https://doi.org/10.1016/j.pepi.2004.11.003
+
     namespace
 calculisto::thermodynamics::h2o::zhang_duan_2005_inverse
 {

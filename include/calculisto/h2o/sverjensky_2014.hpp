@@ -2,6 +2,19 @@
 #include <concepts>
 #include <cmath>
 
+// Dielectric constant of water of Sverjensky et al. (2014), that of their
+// Deep Earth Water (DEW) model (eq. 8 and Table 1 of the paper): ln epsilon
+// is linear in the logarithm of the density, with a slope and an intercept in
+// T and sqrt (T) (T in Celsius, density in g/cm3), fitted with the densities
+// of Zhang and Duan (2005) (zhang_duan_2005.hpp). Empirical, to be used from
+// 100 to 1200 C, at 1 kbar or more (and not below 1 kbar above 500 C), up to
+// 60 kbar.
+//
+// D. A. Sverjensky, B. Harrison and D. Azzolini (2014), Water in the deep
+// Earth: the dielectric constant and the solubilities of quartz and corundum
+// to 60 kb and 1200 C, Geochim. Cosmochim. Acta 129, 125,
+// https://doi.org/10.1016/j.gca.2013.12.019
+
     namespace
 calculisto::thermodynamics::h2o::sverjensky_2014
 {
@@ -22,10 +35,6 @@ detail
     b_3 =  4.747973;
 } // namespace detail
 
-// 100°C < T < 1200°C, 1 kbar < P < 60 kbar
-// From the paper:
-// > We emphasize that Eq. (8) is completely empirical and should only be used
-// > between 100 and 1200 °C when the pressure is at least 1.0 kb.
     constexpr auto
 relative_permittivity_dt (
       std::floating_point auto const& density

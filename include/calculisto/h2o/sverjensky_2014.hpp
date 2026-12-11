@@ -30,8 +30,7 @@ detail
 relative_permittivity_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow, std::sqrt;
         using namespace detail;
         auto const
@@ -49,8 +48,7 @@ relative_permittivity_dt (
 d_relative_permittivity_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow, std::sqrt;
         using namespace detail;
         auto const
@@ -67,8 +65,7 @@ d_relative_permittivity_d_density_at_temperature_dt (
 d2_relative_permittivity_d_density2_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow, std::sqrt;
         using namespace detail;
         auto const
@@ -85,8 +82,7 @@ d2_relative_permittivity_d_density2_at_temperature_dt (
 d_relative_permittivity_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::log, std::pow, std::sqrt;
         using namespace detail;
         auto const
@@ -107,8 +103,7 @@ d_relative_permittivity_d_temperature_at_density_dt (
 d2_relative_permittivity_d_temperature2_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::log, std::pow, std::sqrt;
         using namespace detail;
         auto const
@@ -137,8 +132,7 @@ d2_relative_permittivity_d_temperature2_at_density_dt (
 d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::log, std::pow, std::sqrt;
         using namespace detail;
         auto const
@@ -160,8 +154,7 @@ d_relative_permittivity_d_pressure_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
     , std::floating_point auto const& d_density_d_pressure_at_temperature
-) noexcept
-{
+) noexcept {
     return
           d_density_d_pressure_at_temperature
         * d_relative_permittivity_d_density_at_temperature_dt (
@@ -175,8 +168,7 @@ d_relative_permittivity_d_temperature_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
     , std::floating_point auto const& d_density_d_temperature_at_pressure
-) noexcept
-{
+) noexcept {
     return
           d_relative_permittivity_d_temperature_at_density_dt (
                 density
@@ -198,8 +190,7 @@ d2_relative_permittivity_d_temperature2_at_pressure_dt (
           d_density_d_temperature_at_pressure_d_temperature_at_density
     , std::floating_point auto const&
           d_density_d_temperature_at_pressure_d_density_at_temperature
-) noexcept
-{
+) noexcept {
         using std::pow;
     return
           d2_relative_permittivity_d_temperature2_at_density_dt (

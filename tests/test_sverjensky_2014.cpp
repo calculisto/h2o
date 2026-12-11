@@ -23,7 +23,7 @@ table_2a_entry_t
     ;
 };
     auto const
-table_2a = std::vector <table_2a_entry_t> // {{{
+table_2a = std::vector <table_2a_entry_t>
 {
       { 100, 1, 0.998 }
     , { 150, 1, 0.963 }
@@ -318,7 +318,7 @@ table_2a = std::vector <table_2a_entry_t> // {{{
     , { 1100, 60, 1.327 }
     , { 1150, 60, 1.317 }
     , { 1200, 60, 1.306 }
-}; // }}}
+};
 
     struct
 table_2b_entry_t
@@ -330,7 +330,7 @@ table_2b_entry_t
     ;
 };
     auto const
-table_2b = std::vector <table_2b_entry_t> // {{{
+table_2b = std::vector <table_2b_entry_t>
 {
       { 100., 1., 57.44 }
     , { 150., 1., 46.69 }
@@ -613,7 +613,7 @@ table_2b = std::vector <table_2b_entry_t> // {{{
     , { 1100., 60., 15.53 }
     , { 1150., 60., 14.44 }
     , { 1200., 60., 13.44 }
-}; // }}}
+};
 
 // The functions have no precondition: they don't throw.
     namespace
@@ -1193,4 +1193,3 @@ TEST_CASE("sverjensky_2014: epsilon of Table 2b")
         ));
     }
 }
-// vim: foldmethod=marker

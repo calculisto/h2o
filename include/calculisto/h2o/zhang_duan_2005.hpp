@@ -57,8 +57,7 @@ detail
 z_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow;
         using namespace detail;
         auto const
@@ -90,8 +89,7 @@ z_dr_tr (
 d_z_d_tr_at_dr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow;
         using namespace detail;
         auto const
@@ -122,8 +120,7 @@ d_z_d_tr_at_dr_dr_tr (
 d_z_d_dr_at_tr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow;
         using namespace detail;
         auto const
@@ -156,8 +153,7 @@ d_z_d_dr_at_tr_dr_tr (
 d2_z_d_tr2_at_dr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow;
         using namespace detail;
         auto const
@@ -188,8 +184,7 @@ d2_z_d_tr2_at_dr_dr_tr (
 d_z_d_dr_at_tr_d_tr_at_dr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow;
         using namespace detail;
         auto const
@@ -222,8 +217,7 @@ d_z_d_dr_at_tr_d_tr_at_dr_dr_tr (
 d2_z_d_dr2_at_tr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
-) noexcept
-{
+) noexcept {
         using std::exp, std::pow;
         using namespace detail;
         auto const
@@ -260,8 +254,7 @@ d2_z_d_dr2_at_tr_dr_tr (
 pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     reduced_density = density * 1e-3 / critical_density;
         auto const
@@ -279,8 +272,7 @@ pressure_dt (
 d_pressure_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     reduced_density = density * 1e-3 / critical_density;
         auto const
@@ -305,8 +297,7 @@ d_pressure_d_density_at_temperature_dt (
 d_pressure_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     reduced_density = density * 1e-3 / critical_density;
         auto const
@@ -330,8 +321,7 @@ d_pressure_d_temperature_at_density_dt (
 d2_pressure_d_density2_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     reduced_density = density * 1e-3 / critical_density;
         auto const
@@ -362,8 +352,7 @@ d2_pressure_d_density2_at_temperature_dt (
 d2_pressure_d_temperature2_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     reduced_density = density * 1e-3 / critical_density;
         auto const
@@ -383,8 +372,7 @@ d2_pressure_d_temperature2_at_density_dt (
 d_pressure_d_density_at_temperature_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     reduced_density = density * 1e-3 / critical_density;
         auto const
@@ -425,16 +413,14 @@ d_pressure_d_density_at_temperature_d_temperature_at_density_dt (
 d_density_d_pressure_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
     return 1 / d_pressure_d_density_at_temperature_dt (density, temperature);
 }
     constexpr auto
 d_density_d_temperature_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
     return
         - d_pressure_d_temperature_at_density_dt (density, temperature)
         / d_pressure_d_density_at_temperature_dt (density, temperature)
@@ -444,8 +430,7 @@ d_density_d_temperature_at_pressure_dt (
 d_density_d_temperature_at_pressure_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     d_p_d_t = d_pressure_d_temperature_at_density_dt (density, temperature);
         auto const
@@ -464,8 +449,7 @@ d_density_d_temperature_at_pressure_d_temperature_at_density_dt (
 d_density_d_temperature_at_pressure_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
-) noexcept
-{
+) noexcept {
         auto const
     d_p_d_t = d_pressure_d_temperature_at_density_dt (density, temperature);
         auto const

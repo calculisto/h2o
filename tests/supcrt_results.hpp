@@ -1,4 +1,4 @@
- #pragma once
+#pragma once
 #include <map>
 
     struct
@@ -15,9 +15,9 @@ data_supcrt_t {
     , Q      // bar-1
     , Y      // K-1
     , X      // K-2
-    ; 
+    ;
 };
-    const auto
+    auto const
 supcrt_data_isotherms = std::map <double, std::map <double, data_supcrt_t>>
 {
     { 273.15, {
@@ -158,7 +158,7 @@ supcrt_data_isotherms = std::map <double, std::map <double, data_supcrt_t>>
     } },
 };
 
-    const auto
+    auto const
 supcrt_data_isobars = std::map <double, std::map <double, data_supcrt_t>>
 {
     { 500, {

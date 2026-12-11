@@ -596,4 +596,3 @@ TEST_CASE("uematsu_franck_1980: table of the release")
         CHECK(within_relative (epsilon_pt (P * 1e6, T), expected, 3e-3));
     }
 }
-// vim: foldmethod=marker

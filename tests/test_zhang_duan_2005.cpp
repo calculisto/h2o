@@ -26,7 +26,7 @@ table_6_entry_t
 
 // https://doi.org/10.1016/j.pepi.2004.11.003
     auto const
-table_6 = std::vector <table_6_entry_t> // {{{
+table_6 = std::vector <table_6_entry_t>
 {
       {523.15, 5000, 12.08, 0.01 }
     , {773.15, 1500, 16.37, 0.04 }
@@ -286,7 +286,7 @@ table_6 = std::vector <table_6_entry_t> // {{{
     , {4273.15, 10000, 15.39, 0.02 }
     , {4273.15, 20000, 12.15, 0.01 }
     , {4273.15, 50000, 9.28, 0.01 }
-}; // }}}
+};
 
 // The functions at (D, T) have no precondition: they don't throw. Those at
 // (P, T) find a root, and throw where the method doesn't converge.
@@ -1059,4 +1059,3 @@ TEST_CASE("zhang_duan_2005 liquid branch")
         == brent_info.evaluation_count + bracket.evaluation_count
     );
 }
-// vim: foldmethod=marker

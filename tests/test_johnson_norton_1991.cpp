@@ -600,4 +600,3 @@ TEST_CASE("johnson_norton_1991: SUPCRT92")
         ));
     }
 }
-// vim: foldmethod=marker

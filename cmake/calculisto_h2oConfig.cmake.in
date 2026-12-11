@@ -1,0 +1,8 @@
+@PACKAGE_INIT@
+
+include (CMakeFindDependencyMacro)
+find_dependency (calculisto_root_finding 0.2)
+
+include ("${CMAKE_CURRENT_LIST_DIR}/calculisto_h2oTargets.cmake")
+
+check_required_components (calculisto_h2o)

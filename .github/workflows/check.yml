@@ -1,0 +1,47 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc
+            os: ubuntu-24.04
+            preset: gcc
+          - name: clang
+            os: ubuntu-24.04
+            preset: clang
+          - name: Apple clang + libc++
+            os: macos-latest
+            preset: clang-libcxx
+          - name: MSVC
+            os: windows-latest
+            preset: msvc
+          - name: clang-cl
+            os: windows-latest
+            preset: clang-cl
+    steps:
+      - uses: actions/checkout@v5
+      # The default g++ of Ubuntu 24.04, 13.3, rejects zhang_duan_2005's
+      # density_pt (p, t) ("info_tag_t's copy constructor used before its
+      # definition"): use g++ 14, also installed, under the preset's name.
+      - name: Use g++ 14
+        if: matrix.preset == 'gcc'
+        run: |
+          mkdir "$RUNNER_TEMP/bin"
+          ln -s /usr/bin/g++-14 "$RUNNER_TEMP/bin/g++"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/g++" --version
+      - name: Show the CMake version
+        run: cmake --version
+      # Configure (doctest and the calculisto libraries are downloaded if
+      # they are not installed), build and test, with the installation.
+      - name: Configure, build and test
+        run: cmake --workflow --preset ${{ matrix.preset }}

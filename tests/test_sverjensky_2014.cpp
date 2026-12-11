@@ -1,12 +1,12 @@
 #include <doctest/doctest.h>
 #include "test_tools.hpp"
-#include <calculisto/h2o/dielectric_constant_sverjensky_2014.hpp>
-#include <calculisto/h2o/eos_h2o_zhang_duan_2005.hpp>
+#include <calculisto/h2o/sverjensky_2014.hpp>
+#include <calculisto/h2o/zhang_duan_2005.hpp>
 #include <cmath>
 #include <vector>
 
     namespace
-dielectric_constant = calculisto::thermodynamics::hkf::dielectric_constant;
+h2o = calculisto::thermodynamics::h2o;
 
 // https://doi.org/10.1016/j.gca.2013.12.019, Supplementary material
 // (Sverjensky et al., 2014)
@@ -617,7 +617,7 @@ table_2b = std::vector <table_2b_entry_t> // {{{
 sverjensky_2014_noexcept_test
 {
         namespace
-    m = dielectric_constant::sverjensky_2014;
+    m = h2o::sverjensky_2014;
     static_assert (noexcept (m::dielectric_constant_dt (1000., 300.)));
     static_assert (noexcept (
         m::d_dielectric_constant_d_density_at_temperature_dt (1000., 300.)
@@ -667,7 +667,7 @@ sverjensky_2014_noexcept_test
 sverjensky_2014_argument_types_test
 {
         namespace
-    m = dielectric_constant::sverjensky_2014;
+    m = h2o::sverjensky_2014;
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
         , m::dielectric_constant_dt (x, x)
@@ -937,11 +937,11 @@ sverjensky_2014_argument_types_test
 sverjensky_2014_test
 {
         namespace
-    m = dielectric_constant::sverjensky_2014;
+    m = h2o::sverjensky_2014;
         namespace
-    zhang_2005 = calculisto::thermodynamics::eos::water::zhang_2005;
+    zhang_duan_2005 = calculisto::thermodynamics::h2o::zhang_duan_2005;
         using
-    calculisto::thermodynamics::hkf::tests::check_derivative;
+    calculisto::thermodynamics::h2o::tests::check_derivative;
 
     // The model as functions of density and temperature, of doubles.
         auto const
@@ -984,7 +984,7 @@ sverjensky_2014_test
         auto const
     density_pt = [] (double P, double T)
     {
-        return zhang_2005::density_pt (P, T);
+        return zhang_duan_2005::density_pt (P, T);
     };
         auto const
     epsilon_pt = [] (double P, double T)
@@ -999,7 +999,7 @@ sverjensky_2014_test
         return m::d_dielectric_constant_d_pressure_at_temperature_dt (
               D
             , T
-            , zhang_2005::d_density_d_pressure_at_temperature_dt (D, T)
+            , zhang_duan_2005::d_density_d_pressure_at_temperature_dt (D, T)
         );
     };
         auto const
@@ -1010,7 +1010,7 @@ sverjensky_2014_test
         return m::d_dielectric_constant_d_temperature_at_pressure_dt (
               D
             , T
-            , zhang_2005::d_density_d_temperature_at_pressure_dt (D, T)
+            , zhang_duan_2005::d_density_d_temperature_at_pressure_dt (D, T)
         );
     };
         auto const
@@ -1021,13 +1021,13 @@ sverjensky_2014_test
         return m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
               D
             , T
-            , zhang_2005::d_density_d_temperature_at_pressure_dt (D, T)
-            , zhang_2005::
+            , zhang_duan_2005::d_density_d_temperature_at_pressure_dt (D, T)
+            , zhang_duan_2005::
                 d_density_d_temperature_at_pressure_d_temperature_at_density_dt (
                       D
                     , T
                 )
-            , zhang_2005::
+            , zhang_duan_2005::
                 d_density_d_temperature_at_pressure_d_density_at_temperature_dt (
                       D
                     , T
@@ -1045,7 +1045,7 @@ sverjensky_2014_test
     pressures[] { 1e8, 1e9, 6e9 };
 } // namespace sverjensky_2014_test
 
-TEST_CASE("dielectric_constant_sverjensky_2014: derivatives at D and T")
+TEST_CASE("sverjensky_2014: derivatives at D and T")
 {
         using namespace sverjensky_2014_test;
     for (auto const temperature: temperatures)
@@ -1092,7 +1092,7 @@ TEST_CASE("dielectric_constant_sverjensky_2014: derivatives at D and T")
     }
 }
 
-TEST_CASE("dielectric_constant_sverjensky_2014: derivatives at P and T")
+TEST_CASE("sverjensky_2014: derivatives at P and T")
 {
         using namespace sverjensky_2014_test;
     for (auto const temperature: temperatures)
@@ -1123,7 +1123,7 @@ TEST_CASE("dielectric_constant_sverjensky_2014: derivatives at P and T")
 
 // Zhang and Duan's densities against those of Table 2a, printed to 3
 // decimals: they agree within half a unit of the last digit.
-TEST_CASE("dielectric_constant_sverjensky_2014: densities of Table 2a")
+TEST_CASE("sverjensky_2014: densities of Table 2a")
 {
         using namespace sverjensky_2014_test;
         constexpr auto
@@ -1137,14 +1137,14 @@ TEST_CASE("dielectric_constant_sverjensky_2014: densities of Table 2a")
         CAPTURE(temperature);
         CAPTURE(pressure);
             auto const
-        density = zhang_2005::density_pt (pressure, temperature) / 1e3;
+        density = zhang_duan_2005::density_pt (pressure, temperature) / 1e3;
         CHECK(std::abs (density - D) <= half_unit);
             auto const
-        molar_volume = zhang_2005::molar_volume_pt (pressure, temperature);
+        molar_volume = zhang_duan_2005::molar_volume_pt (pressure, temperature);
             auto const
         molar_volume_of = [] (double d) // g/cm3 -> m3/mol
         {
-            return zhang_2005::molar_mass / d * 1e-6;
+            return zhang_duan_2005::molar_mass / d * 1e-6;
         };
         CHECK(molar_volume >= molar_volume_of (D + half_unit));
         CHECK(molar_volume <= molar_volume_of (D - half_unit));
@@ -1156,7 +1156,7 @@ TEST_CASE("dielectric_constant_sverjensky_2014: densities of Table 2a")
 // epsilon over a relative difference of 1e-5 of the density (the paper's
 // densities differ from ours by that much: 4 of the 281 values are off by
 // up to 1.02 half-units, 1e-4 in epsilon).
-TEST_CASE("dielectric_constant_sverjensky_2014: epsilon of Table 2b")
+TEST_CASE("sverjensky_2014: epsilon of Table 2b")
 {
         using namespace sverjensky_2014_test;
     for (auto const& [T, P, expected]: table_2b)

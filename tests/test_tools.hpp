@@ -21,7 +21,7 @@
     >
 
     namespace
-calculisto::thermodynamics::hkf::tests
+calculisto::thermodynamics::h2o::tests
 {
 // The result of the comparison of a derivative with a central finite
 // difference: true if they differ by at most the tolerance. Printed by
@@ -168,4 +168,4 @@ check_derivative (auto const& F, auto const& D, auto const&... x)
           )
     };
 }
-} // namespace calculisto::thermodynamics::hkf::tests
+} // namespace calculisto::thermodynamics::h2o::tests

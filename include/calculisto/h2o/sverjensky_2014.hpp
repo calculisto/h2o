@@ -3,7 +3,7 @@
 #include <cmath>
 
     namespace
-calculisto::thermodynamics::hkf::dielectric_constant::sverjensky_2014
+calculisto::thermodynamics::h2o::sverjensky_2014
 {
     namespace
 detail
@@ -230,5 +230,4 @@ d2_dielectric_constant_d_temperature2_at_pressure_dt (
         * d_density_d_temperature_at_pressure_d_density_at_temperature
     ;
 }
-} // namespace
-  // calculisto::thermodynamics::hkf::dielectric_constant::sverjensky_2014
+} // namespace calculisto::thermodynamics::h2o::sverjensky_2014

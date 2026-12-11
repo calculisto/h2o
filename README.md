@@ -5,17 +5,18 @@ Johnson and Norton (1991), Sverjensky et al. (2014), and Uematsu and Franck
 (1980).
 
 ## Contents
-The headers are in `include/calculisto/h2o`:
-- `eos_h2o_zhang_duan_2005.hpp`: the equation of state of water of Zhang and
-  Duan (2005), in `calculisto::thermodynamics::eos::water::zhang_2005`.
-- `dielectric_constant_johnson_norton_1991.hpp`,
-  `dielectric_constant_sverjensky_2014.hpp`,
-  `dielectric_constant_uematsu_franck_1980.hpp`: dielectric constants of
-  water, in density and temperature, in
-  `calculisto::thermodynamics::hkf::dielectric_constant::johnson_norton_1991`,
-  ...
+The headers are in `include/calculisto/h2o`, and the names in
+`calculisto::thermodynamics::h2o`, a namespace for each model:
+- `zhang_duan_2005.hpp`: the equation of state of water of Zhang and Duan
+  (2005) (`zhang_duan_2005`).
+- `johnson_norton_1991.hpp`, `sverjensky_2014.hpp`, `uematsu_franck_1980.hpp`:
+  dielectric constants of water, in density and temperature
+  (`johnson_norton_1991`, ...).
 
 The header `h2o.hpp` includes them all.
+
+The formulations of the IAPWS are in the [iapws][iapws] library, under
+`calculisto::thermodynamics::h2o::iapws`.
 
 ## Usage
 The units are those of the SI: K, Pa, kg/m3, m3/mol.
@@ -24,10 +25,7 @@ The units are those of the SI: K, Pa, kg/m3, m3/mol.
 #include <calculisto/h2o/h2o.hpp>
 #include <cstdio>
     namespace
-zhang_2005 = calculisto::thermodynamics::eos::water::zhang_2005;
-    namespace
-johnson_norton_1991 = calculisto::thermodynamics::hkf::dielectric_constant
-    ::johnson_norton_1991;
+h2o = calculisto::thermodynamics::h2o;
 
     int
 main ()
@@ -36,18 +34,18 @@ main ()
         auto const
     T = 273.15 + 500.; // K
         auto const
-    density = zhang_2005::density_pt (500e6, T);
+    density = h2o::zhang_duan_2005::density_pt (500e6, T);
     std::printf (
           "density: %.2f kg/m3, dielectric constant: %.3f\n"
         , density
-        , johnson_norton_1991::dielectric_constant_dt (density, T)
+        , h2o::johnson_norton_1991::dielectric_constant_dt (density, T)
     );
 }
 ```
 prints `density: 866.60 kg/m3, dielectric constant: 19.370`.
 
 ## Dependencies
-- A C++20 compiler. gcc 13 rejects the functions of `zhang_2005` that find
+- A C++20 compiler. gcc 13 rejects the functions of `zhang_duan_2005` that find
   the density (`density_pt (p, t)`).
 - The [root_finding][root_finding] library, version 0.2, with its
   dependency, the [automatic_differentiation][ad] library. With CMake, if

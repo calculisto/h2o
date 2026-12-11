@@ -3,7 +3,7 @@
 #include <type_traits>
 
     namespace
-calculisto::thermodynamics::hkf::detail
+calculisto::thermodynamics::h2o::detail
 {
 // The type in which the functions compute: that of their arguments, at least
 // double, the type of the coefficients (as decltype (a * b * 1.)).
@@ -11,4 +11,4 @@ calculisto::thermodynamics::hkf::detail
         requires (std::floating_point <std::remove_cvref_t <T>> and ...)
     using
 value_t = std::common_type_t <T..., double>;
-} // namespace calculisto::thermodynamics::hkf::detail
+} // namespace calculisto::thermodynamics::h2o::detail

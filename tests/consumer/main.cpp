@@ -1,7 +1,7 @@
 #include <calculisto/h2o/h2o.hpp>
 #include <cmath>
     namespace
-zhang_2005 = calculisto::thermodynamics::eos::water::zhang_2005;
+zhang_duan_2005 = calculisto::thermodynamics::h2o::zhang_duan_2005;
 
     int
 main ()
@@ -11,7 +11,7 @@ main ()
     // of the model reported by the paper (1.75 %) from the volume of its
     // Table 6, 16.37 cm3/mol.
         auto const
-    volume = zhang_2005::molar_volume_pt (1500e6, 773.15);
+    volume = zhang_duan_2005::molar_volume_pt (1500e6, 773.15);
         auto const
     reference = 16.37e-6; // m3/mol
     return std::fabs (volume - reference) <= 1.75e-2 * reference ? 0 : 1;

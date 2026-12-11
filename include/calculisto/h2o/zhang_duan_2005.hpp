@@ -6,11 +6,11 @@
 
 // https://doi.org/10.1016/j.pepi.2004.11.003
     namespace
-calculisto::thermodynamics::eos::water::zhang_2005
+calculisto::thermodynamics::h2o::zhang_duan_2005
 {
 // The functions that find roots take root_finding's info as an argument:
 // its names are part of the interface, in this namespace (e.g.
-// density_pt (p, t, zhang_2005::info::evaluations)), as in iapws.
+// density_pt (p, t, zhang_duan_2005::info::evaluations)).
         using
     calculisto::root_finding::info_t;
         using
@@ -531,7 +531,7 @@ detail
     liquid_bracket_pt (auto const& pressure, auto const& temperature)
     {
             using
-        value_t = hkf::detail::value_t <
+        value_t = h2o::detail::value_t <
               decltype (pressure)
             , decltype (temperature)
         >;
@@ -623,12 +623,12 @@ detail
           info_tag_t InfoTag = info::tag::none
         , std::floating_point Pressure
         , std::floating_point Temperature
-        , class Value = hkf::detail::value_t <Pressure, Temperature>
+        , class Value = h2o::detail::value_t <Pressure, Temperature>
     >
         // Value is deduced from options of another type: reject them.
         requires std::same_as <
               Value
-            , hkf::detail::value_t <Pressure, Temperature>
+            , h2o::detail::value_t <Pressure, Temperature>
         >
     auto
 density_pt (
@@ -671,12 +671,12 @@ density_pt (
           info_tag_t InfoTag = info::tag::none
         , std::floating_point Pressure
         , std::floating_point Temperature
-        , class Value = hkf::detail::value_t <Pressure, Temperature>
+        , class Value = h2o::detail::value_t <Pressure, Temperature>
     >
         // Value is deduced from options of another type: reject them.
         requires std::same_as <
               Value
-            , hkf::detail::value_t <Pressure, Temperature>
+            , h2o::detail::value_t <Pressure, Temperature>
         >
     auto
 molar_volume_pt (
@@ -706,4 +706,4 @@ molar_volume_pt (
 ){
     return molar_volume_pt (pressure, temperature, {}, info);
 }
-} // namespace calculisto::thermodynamics::eos::water::zhang_2005
+} // namespace calculisto::thermodynamics::h2o::zhang_duan_2005

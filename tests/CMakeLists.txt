@@ -32,10 +32,10 @@ FetchContent_MakeAvailable (
 
 add_executable (tests
     tests.cpp
-    test_dielectric_constant_johnson_norton_1991.cpp
-    test_dielectric_constant_sverjensky_2014.cpp
-    test_dielectric_constant_uematsu_franck_1980.cpp
-    test_eos_h2o_zhang_duan_2005.cpp
+    test_johnson_norton_1991.cpp
+    test_sverjensky_2014.cpp
+    test_uematsu_franck_1980.cpp
+    test_zhang_duan_2005.cpp
 )
 target_link_libraries (tests PRIVATE
     calculisto::h2o

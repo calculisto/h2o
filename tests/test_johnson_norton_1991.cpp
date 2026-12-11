@@ -1,17 +1,19 @@
 #include <doctest/doctest.h>
 #include "test_tools.hpp"
-#include <calculisto/h2o/dielectric_constant_uematsu_franck_1980.hpp>
+#include <calculisto/h2o/johnson_norton_1991.hpp>
 #include <calculisto/iapws/r6.hpp>
 #include <calculisto/iapws/r6_inverse.hpp>
+#include "supcrt_results.hpp"
+#include <cmath>
 
     namespace
-dielectric_constant = calculisto::thermodynamics::hkf::dielectric_constant;
+h2o = calculisto::thermodynamics::h2o;
 // The functions have no precondition: they don't throw.
     namespace
-uematsu_franck_1980_noexcept_test
+johnson_norton_1991_noexcept_test
 {
         namespace
-    m = dielectric_constant::uematsu_franck_1980;
+    m = h2o::johnson_norton_1991;
     static_assert (noexcept (m::dielectric_constant_dt (1000., 300.)));
     static_assert (noexcept (
         m::d_dielectric_constant_d_density_at_temperature_dt (1000., 300.)
@@ -54,14 +56,14 @@ uematsu_franck_1980_noexcept_test
             , -1e-3
         )
     ));
-} // namespace uematsu_franck_1980_noexcept_test
+} // namespace johnson_norton_1991_noexcept_test
 
 // The functions take floating-point arguments only.
     namespace
-uematsu_franck_1980_argument_types_test
+johnson_norton_1991_argument_types_test
 {
         namespace
-    m = dielectric_constant::uematsu_franck_1980;
+    m = h2o::johnson_norton_1991;
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
         , m::dielectric_constant_dt (x, x)
@@ -325,17 +327,17 @@ uematsu_franck_1980_argument_types_test
             , x
           )
     ));
-} // namespace uematsu_franck_1980_argument_types_test
+} // namespace johnson_norton_1991_argument_types_test
 
     namespace
-uematsu_franck_1980_test
+johnson_norton_1991_test
 {
         namespace
-    m = dielectric_constant::uematsu_franck_1980;
+    m = h2o::johnson_norton_1991;
         namespace
     r6 = calculisto::thermodynamics::h2o::iapws::r6;
         using
-    calculisto::thermodynamics::hkf::tests::check_derivative;
+    calculisto::thermodynamics::h2o::tests::check_derivative;
 
     // The model as functions of density and temperature, of doubles.
         auto const
@@ -430,16 +432,16 @@ uematsu_franck_1980_test
         );
     };
 
-    // The range of the model: 273.15 to 823.15 K, 0 to 1150 kg/m3.
+    // The range of the model: 273.15 to 1273.15 K, 50 to 1100 kg/m3.
         constexpr double
-    temperatures[] { 273.15, 298.15, 373.15, 573.15, 823.15 };
+    temperatures[] { 273.15, 298.15, 573.15, 873.15, 1273.15 };
         constexpr double
-    densities[] { 1., 100., 500., 1000., 1150. };
-} // namespace uematsu_franck_1980_test
+    densities[] { 50., 300., 700., 1000., 1100. };
+} // namespace johnson_norton_1991_test
 
-TEST_CASE("dielectric_constant_uematsu_franck_1980: coefficients")
+TEST_CASE("johnson_norton_1991: coefficients")
 {
-        using namespace uematsu_franck_1980_test;
+        using namespace johnson_norton_1991_test;
         using namespace m::detail;
     for (auto const temperature: temperatures)
     {
@@ -489,9 +491,9 @@ TEST_CASE("dielectric_constant_uematsu_franck_1980: coefficients")
     }
 }
 
-TEST_CASE("dielectric_constant_uematsu_franck_1980: derivatives at D and T")
+TEST_CASE("johnson_norton_1991: derivatives at D and T")
 {
-        using namespace uematsu_franck_1980_test;
+        using namespace johnson_norton_1991_test;
     for (auto const temperature: temperatures)
     for (auto const density: densities)
     {
@@ -537,12 +539,12 @@ TEST_CASE("dielectric_constant_uematsu_franck_1980: derivatives at D and T")
 }
 
 // With IAPWS-95's densities, at pressures above the critical one (no phase
-// boundary within the steps), up to 100 MPa (see the table of the release).
-TEST_CASE("dielectric_constant_uematsu_franck_1980: derivatives at P and T")
+// boundary within the steps), up to 500 MPa (the range of the model).
+TEST_CASE("johnson_norton_1991: derivatives at P and T")
 {
-        using namespace uematsu_franck_1980_test;
+        using namespace johnson_norton_1991_test;
     for (auto const temperature: temperatures)
-    for (auto const pressure: { 25e6, 50e6, 100e6 })
+    for (auto const pressure: { 25e6, 100e6, 500e6 })
     {
         CAPTURE(temperature);
         CAPTURE(pressure);
@@ -567,34 +569,30 @@ TEST_CASE("dielectric_constant_uematsu_franck_1980: derivatives at P and T")
     }
 }
 
-// The table of the release (Uematsu and Franck, 1980, Appendix C), computed
-// with the densities of IFC-68; here with those of IAPWS-95, hence a
-// tolerance of 0.3 %. Points up to 100 MPa only: above, the table used Juza's
-// equation of state, whose densities differ more from IAPWS-95's (1.1 % on
-// epsilon at 773.15 K, 500 MPa).
-TEST_CASE("dielectric_constant_uematsu_franck_1980: table of the release")
+// SUPCRT92 (which uses this model) at its densities, both printed to 6
+// significant digits: the tolerance is half a unit of the last digit of
+// epsilon, plus the change of epsilon over half a unit of the last digit of
+// the density.
+TEST_CASE("johnson_norton_1991: SUPCRT92")
 {
-        using namespace uematsu_franck_1980_test;
-    struct point { double T, P, epsilon; }; // K, MPa
-    for (auto const [T, P, expected]: {
-          point { 273.15,  10., 88.28 }
-        , point { 298.15,  10., 78.85 }
-        , point { 298.15, 100., 82.08 }
-        , point { 373.15,  50., 57.08 }
-        , point { 473.15, 100., 38.17 }
-        , point { 573.15, 100., 25.17 }
-        , point { 673.15, 100., 16.05 }
-        , point { 773.15, 100.,  9.29 }
-        , point { 823.15, 100.,  6.88 }
-        , point { 823.15,  10.,  1.10 }
-    })
+        using namespace johnson_norton_1991_test;
+        using
+    calculisto::thermodynamics::h2o::tests::half_unit;
+    for (auto const* table: { &supcrt_data_isotherms, &supcrt_data_isobars })
+    for (auto const& [key, states]: *table)
+    for (auto const& [key_2, state]: states)
     {
-        CAPTURE(T);
-        CAPTURE(P);
-        CHECK(
-               epsilon_pt (P * 1e6, T)
-            == doctest::Approx { expected }.epsilon (3e-3)
-        );
+            auto const
+        density = state.D * 1e3; // g/cm3 -> kg/m3
+        CAPTURE(state.T);
+        CAPTURE(state.P);
+            auto const
+        tolerance =
+              half_unit (state.e)
+            + std::abs (d_epsilon_d_density (density, state.T))
+            * half_unit (state.D) * 1e3
+        ;
+        CHECK(std::abs (epsilon (density, state.T) - state.e) <= tolerance);
     }
 }
 // vim: foldmethod=marker

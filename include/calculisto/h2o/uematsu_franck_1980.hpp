@@ -7,13 +7,13 @@
 // release): a polynomial in reduced density and inverse reduced temperature
 // with ten coefficients. Valid from 273.15 to 823.15 K and densities from 0 to
 // 1150 kg/m3 (about 0 to 500 MPa). Johnson and Norton (1991) refitted the same
-// form for SUPCRT92 (dielectric_constant_johnson_norton_1991.hpp).
+// form for SUPCRT92 (johnson_norton_1991.hpp).
 //
 // M. Uematsu and E. U. Franck (1980), Static dielectric constant of water and
 // steam, J. Phys. Chem. Ref. Data 9, 1291, https://doi.org/10.1063/1.555632
 
     namespace
-calculisto::thermodynamics::hkf::dielectric_constant::uematsu_franck_1980
+calculisto::thermodynamics::h2o::uematsu_franck_1980
 {
     constexpr auto
 reference_temperature = 273.15 + 25.; // K
@@ -331,5 +331,4 @@ d2_dielectric_constant_d_temperature2_at_pressure_dt (
         * d_density_d_temperature_at_pressure_d_density_at_temperature
     ;
 }
-} // namespace
-  // calculisto::thermodynamics::hkf::dielectric_constant::uematsu_franck_1980
+} // namespace calculisto::thermodynamics::h2o::uematsu_franck_1980

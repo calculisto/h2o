@@ -1,10 +1,10 @@
 #include <doctest/doctest.h>
 #include "test_tools.hpp"
-#include <calculisto/h2o/eos_h2o_zhang_duan_2005.hpp>
+#include <calculisto/h2o/zhang_duan_2005.hpp>
 #include <cmath>
 #include <limits>
 #include <vector>
-    using namespace calculisto::thermodynamics::eos::water::zhang_2005;
+    using namespace calculisto::thermodynamics::h2o::zhang_duan_2005;
 
     struct
 table_6_entry_t
@@ -287,7 +287,7 @@ table_6 = std::vector <table_6_entry_t> // {{{
 zhang_duan_2005_noexcept_test
 {
         namespace
-    m = calculisto::thermodynamics::eos::water::zhang_2005;
+    m = calculisto::thermodynamics::h2o::zhang_duan_2005;
     static_assert (noexcept (m::pressure_dt (1000., 300.)));
     static_assert (noexcept (
         m::d_pressure_d_density_at_temperature_dt (1000., 300.)
@@ -334,7 +334,7 @@ zhang_duan_2005_noexcept_test
 zhang_duan_2005_argument_types_test
 {
         namespace
-    m = calculisto::thermodynamics::eos::water::zhang_2005;
+    m = calculisto::thermodynamics::h2o::zhang_duan_2005;
     static_assert (CALCULISTO_HKF_ACCEPTS (double, m::pressure_dt (x, x)));
     static_assert (CALCULISTO_HKF_ACCEPTS (float, m::pressure_dt (x, x)));
     static_assert (CALCULISTO_HKF_ACCEPTS (long double, m::pressure_dt (x, x)));
@@ -632,7 +632,7 @@ zhang_duan_2005_argument_types_test
 zhang_duan_2005_test
 {
         using
-    calculisto::thermodynamics::hkf::tests::check_derivative;
+    calculisto::thermodynamics::h2o::tests::check_derivative;
 
     // The functions of density and temperature, of doubles.
         auto const

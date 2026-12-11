@@ -37,6 +37,7 @@ add_executable (tests
     test_test_tools.cpp
     test_uematsu_franck_1980.cpp
     test_zhang_duan_2005.cpp
+    test_zhang_duan_2005_inverse.cpp
 )
 target_link_libraries (tests PRIVATE
     calculisto::h2o

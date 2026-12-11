@@ -74,7 +74,7 @@ This is a header-only library. It can be used in any of these ways:
   ```
   then, from a CMake project:
   ```cmake
-  find_package (calculisto_h2o 0.0 REQUIRED)
+  find_package (calculisto_h2o 0.1 REQUIRED)
   target_link_libraries (<target> PRIVATE calculisto::h2o)
   ```
   adding `<directory>` to `CMAKE_PREFIX_PATH` if it isn't a standard location.

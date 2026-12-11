@@ -570,7 +570,7 @@ TEST_CASE("zhang_duan_2005_inverse: liquid branch")
     );
     // Where 1200 kg/m3 isn't on the branch (below 186 K), above the maximum
     // of the branch, below the minimum of the loop.
-    for (auto const [pressure, temperature]: {
+    for (auto const& [pressure, temperature]: {
           std::pair { 1e8, 150. }
         , std::pair { 3.2e9, 273.15 }
         , std::pair { 1e6, 650. }

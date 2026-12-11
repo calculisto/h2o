@@ -14,41 +14,41 @@ johnson_norton_1991_noexcept_test
 {
         namespace
     m = h2o::johnson_norton_1991;
-    static_assert (noexcept (m::dielectric_constant_dt (1000., 300.)));
+    static_assert (noexcept (m::relative_permittivity_dt (1000., 300.)));
     static_assert (noexcept (
-        m::d_dielectric_constant_d_density_at_temperature_dt (1000., 300.)
+        m::d_relative_permittivity_d_density_at_temperature_dt (1000., 300.)
     ));
     static_assert (noexcept (
-        m::d_dielectric_constant_d_temperature_at_density_dt (1000., 300.)
+        m::d_relative_permittivity_d_temperature_at_density_dt (1000., 300.)
     ));
     static_assert (noexcept (
-        m::d2_dielectric_constant_d_density2_at_temperature_dt (1000., 300.)
+        m::d2_relative_permittivity_d_density2_at_temperature_dt (1000., 300.)
     ));
     static_assert (noexcept (
-        m::d2_dielectric_constant_d_temperature2_at_density_dt (1000., 300.)
+        m::d2_relative_permittivity_d_temperature2_at_density_dt (1000., 300.)
     ));
     static_assert (noexcept (
-        m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+        m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               1000.
             , 300.
         )
     ));
     static_assert (noexcept (
-        m::d_dielectric_constant_d_pressure_at_temperature_dt (
+        m::d_relative_permittivity_d_pressure_at_temperature_dt (
               1000.
             , 300.
             , 5e-7
         )
     ));
     static_assert (noexcept (
-        m::d_dielectric_constant_d_temperature_at_pressure_dt (
+        m::d_relative_permittivity_d_temperature_at_pressure_dt (
               1000.
             , 300.
             , -0.3
         )
     ));
     static_assert (noexcept (
-        m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1000.
             , 300.
             , -0.3
@@ -66,190 +66,190 @@ johnson_norton_1991_argument_types_test
     m = h2o::johnson_norton_1991;
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::dielectric_constant_dt (x, x)
+        , m::relative_permittivity_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::dielectric_constant_dt (x, x)
+        , m::relative_permittivity_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::dielectric_constant_dt (x, x)
+        , m::relative_permittivity_dt (x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::dielectric_constant_dt (x, 1.)
+        , m::relative_permittivity_dt (x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::dielectric_constant_dt (1., x)
+        , m::relative_permittivity_dt (1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d_dielectric_constant_d_density_at_temperature_dt (x, x)
+        , m::d_relative_permittivity_d_density_at_temperature_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d_dielectric_constant_d_density_at_temperature_dt (x, x)
+        , m::d_relative_permittivity_d_density_at_temperature_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d_dielectric_constant_d_density_at_temperature_dt (x, x)
+        , m::d_relative_permittivity_d_density_at_temperature_dt (x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_density_at_temperature_dt (x, 1.)
+        , m::d_relative_permittivity_d_density_at_temperature_dt (x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_density_at_temperature_dt (1., x)
+        , m::d_relative_permittivity_d_density_at_temperature_dt (1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d_dielectric_constant_d_temperature_at_density_dt (x, x)
+        , m::d_relative_permittivity_d_temperature_at_density_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d_dielectric_constant_d_temperature_at_density_dt (x, x)
+        , m::d_relative_permittivity_d_temperature_at_density_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d_dielectric_constant_d_temperature_at_density_dt (x, x)
+        , m::d_relative_permittivity_d_temperature_at_density_dt (x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_temperature_at_density_dt (x, 1.)
+        , m::d_relative_permittivity_d_temperature_at_density_dt (x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_temperature_at_density_dt (1., x)
+        , m::d_relative_permittivity_d_temperature_at_density_dt (1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d2_dielectric_constant_d_density2_at_temperature_dt (x, x)
+        , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d2_dielectric_constant_d_density2_at_temperature_dt (x, x)
+        , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d2_dielectric_constant_d_density2_at_temperature_dt (x, x)
+        , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_density2_at_temperature_dt (x, 1.)
+        , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_density2_at_temperature_dt (1., x)
+        , m::d2_relative_permittivity_d_density2_at_temperature_dt (1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d2_dielectric_constant_d_temperature2_at_density_dt (x, x)
+        , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d2_dielectric_constant_d_temperature2_at_density_dt (x, x)
+        , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d2_dielectric_constant_d_temperature2_at_density_dt (x, x)
+        , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_density_dt (x, 1.)
+        , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_density_dt (1., x)
+        , m::d2_relative_permittivity_d_temperature2_at_density_dt (1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+        , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , x
           )
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+        , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , x
           )
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+        , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , x
           )
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+        , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , 1.
           )
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+        , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               1.
             , x
           )
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d_dielectric_constant_d_pressure_at_temperature_dt (x, x, x)
+        , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d_dielectric_constant_d_pressure_at_temperature_dt (x, x, x)
+        , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d_dielectric_constant_d_pressure_at_temperature_dt (x, x, x)
+        , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_pressure_at_temperature_dt (x, 1., 1.)
+        , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, 1., 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_pressure_at_temperature_dt (1., x, 1.)
+        , m::d_relative_permittivity_d_pressure_at_temperature_dt (1., x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_pressure_at_temperature_dt (1., 1., x)
+        , m::d_relative_permittivity_d_pressure_at_temperature_dt (1., 1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d_dielectric_constant_d_temperature_at_pressure_dt (x, x, x)
+        , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d_dielectric_constant_d_temperature_at_pressure_dt (x, x, x)
+        , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, x, x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d_dielectric_constant_d_temperature_at_pressure_dt (x, x, x)
+        , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_temperature_at_pressure_dt (x, 1., 1.)
+        , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, 1., 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_temperature_at_pressure_dt (1., x, 1.)
+        , m::d_relative_permittivity_d_temperature_at_pressure_dt (1., x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d_dielectric_constant_d_temperature_at_pressure_dt (1., 1., x)
+        , m::d_relative_permittivity_d_temperature_at_pressure_dt (1., 1., x)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
             , x
             , x
@@ -259,7 +259,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
             , x
             , x
@@ -269,7 +269,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
             , x
             , x
@@ -279,7 +279,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
             , 1.
             , 1.
@@ -289,7 +289,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
             , x
             , 1.
@@ -299,7 +299,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
             , 1.
             , x
@@ -309,7 +309,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
             , 1.
             , 1.
@@ -319,7 +319,7 @@ johnson_norton_1991_argument_types_test
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
             , 1.
             , 1.
@@ -343,33 +343,33 @@ johnson_norton_1991_test
         auto const
     epsilon = [] (double D, double T)
     {
-        return m::dielectric_constant_dt (D, T);
+        return m::relative_permittivity_dt (D, T);
     };
         auto const
     d_epsilon_d_density = [] (double D, double T)
     {
-        return m::d_dielectric_constant_d_density_at_temperature_dt (D, T);
+        return m::d_relative_permittivity_d_density_at_temperature_dt (D, T);
     };
         auto const
     d_epsilon_d_temperature = [] (double D, double T)
     {
-        return m::d_dielectric_constant_d_temperature_at_density_dt (D, T);
+        return m::d_relative_permittivity_d_temperature_at_density_dt (D, T);
     };
         auto const
     d2_epsilon_d_density2 = [] (double D, double T)
     {
-        return m::d2_dielectric_constant_d_density2_at_temperature_dt (D, T);
+        return m::d2_relative_permittivity_d_density2_at_temperature_dt (D, T);
     };
         auto const
     d2_epsilon_d_temperature2 = [] (double D, double T)
     {
-        return m::d2_dielectric_constant_d_temperature2_at_density_dt (D, T);
+        return m::d2_relative_permittivity_d_temperature2_at_density_dt (D, T);
     };
         auto const
     d2_epsilon_d_density_d_temperature = [] (double D, double T)
     {
         return
-            m::d_dielectric_constant_d_density_at_temperature_d_temperature_at_density_dt (
+            m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
                   D
                 , T
             );
@@ -388,14 +388,14 @@ johnson_norton_1991_test
         auto const
     epsilon_pt = [] (double P, double T)
     {
-        return m::dielectric_constant_dt (density_pt (P, T), T);
+        return m::relative_permittivity_dt (density_pt (P, T), T);
     };
         auto const
     d_epsilon_d_pressure_pt = [] (double P, double T)
     {
             auto const
         D = density_pt (P, T);
-        return m::d_dielectric_constant_d_pressure_at_temperature_dt (
+        return m::d_relative_permittivity_d_pressure_at_temperature_dt (
               D
             , T
             , 1 / r6::d_pressure_d_density_at_temperature_dt (D, T)
@@ -406,7 +406,7 @@ johnson_norton_1991_test
     {
             auto const
         D = density_pt (P, T);
-        return m::d_dielectric_constant_d_temperature_at_pressure_dt (
+        return m::d_relative_permittivity_d_temperature_at_pressure_dt (
               D
             , T
             , r6::d_density_d_temperature_at_pressure_dt (D, T)
@@ -417,7 +417,7 @@ johnson_norton_1991_test
     {
             auto const
         D = density_pt (P, T);
-        return m::d2_dielectric_constant_d_temperature2_at_pressure_dt (
+        return m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               D
             , T
             , r6::d_density_d_temperature_at_pressure_dt (D, T)

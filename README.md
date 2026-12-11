@@ -14,7 +14,7 @@ The headers are in `include/calculisto/h2o`, and the names in
   (`zhang_duan_2005_inverse`).
 - `johnson_norton_1991.hpp`, `sverjensky_2014.hpp`, `uematsu_franck_1980.hpp`:
   dielectric constants of water, in density and temperature
-  (`johnson_norton_1991`, ...).
+  (`johnson_norton_1991::relative_permittivity_dt`, ...).
 
 The header `h2o.hpp` includes them all.
 
@@ -33,19 +33,20 @@ h2o = calculisto::thermodynamics::h2o;
     int
 main ()
 {
-    // The density of water at 500 °C and 500 MPa, and its dielectric constant.
+    // The density of water at 500 °C and 500 MPa, and its relative
+    // permittivity (its dielectric constant).
         auto const
     T = 273.15 + 500.; // K
         auto const
     density = h2o::zhang_duan_2005_inverse::density_pt (500e6, T);
     std::printf (
-          "density: %.2f kg/m3, dielectric constant: %.3f\n"
+          "density: %.2f kg/m3, relative permittivity: %.3f\n"
         , density
-        , h2o::johnson_norton_1991::dielectric_constant_dt (density, T)
+        , h2o::johnson_norton_1991::relative_permittivity_dt (density, T)
     );
 }
 ```
-prints `density: 866.60 kg/m3, dielectric constant: 19.370`.
+prints `density: 866.60 kg/m3, relative permittivity: 19.370`.
 
 ## Dependencies
 - A C++20 compiler. gcc 13 rejects the functions that find the density

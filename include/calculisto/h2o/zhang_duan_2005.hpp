@@ -6,54 +6,54 @@
     namespace
 calculisto::thermodynamics::h2o::zhang_duan_2005
 {
-    constexpr auto
+    inline constexpr auto
 critical_temperature = 647.25; // K
-    constexpr auto
+    inline constexpr auto
 critical_molar_volume = 55.9480373; // cm3/mol
-    constexpr auto
+    inline constexpr auto
 molar_gas_constant = 83.14467; // cm3.bar/K/mol
-    constexpr auto
+    inline constexpr auto
 molar_mass = 18.01528; // g/mol
-    constexpr auto
+    inline constexpr auto
 critical_density = molar_mass / critical_molar_volume; // g/cm3
 
     namespace
 detail
 {
-        constexpr auto
+        inline constexpr auto
     a_1 = 3.49824207e-01;
-        constexpr auto
+        inline constexpr auto
     a_2 = -2.91046273e+00;
-        constexpr auto
+        inline constexpr auto
     a_3 = 2.00914688e+00;
-        constexpr auto
+        inline constexpr auto
     a_4 = 1.12819964e-01;
-        constexpr auto
+        inline constexpr auto
     a_5 = 7.48997714e-01;
-        constexpr auto
+        inline constexpr auto
     a_6 = -8.73207040e-01;
-        constexpr auto
+        inline constexpr auto
     a_7 = 1.70609505e-02;
-        constexpr auto
+        inline constexpr auto
     a_8 = -1.46355822e-02;
-        constexpr auto
+        inline constexpr auto
     a_9 = 5.79768283e-02;
-        constexpr auto
+        inline constexpr auto
     a_10 = -8.41246372e-04;
-        constexpr auto
+        inline constexpr auto
     a_11 = 4.95186474e-03;
-        constexpr auto
+        inline constexpr auto
     a_12 = -9.16248538e-03;
-        constexpr auto
+        inline constexpr auto
     a_13 = -1.00358152e-01;
-        constexpr auto
+        inline constexpr auto
     a_14 = -1.82674744e-03;
-        constexpr auto
+        inline constexpr auto
     gamma = 1.05999998e-02;
 
 
 
-    auto
+    constexpr auto
 z_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
@@ -86,7 +86,7 @@ z_dr_tr (
         * exp (-gamma * pow (Dr, 2))
     ;
 }
-    auto
+    constexpr auto
 d_z_d_tr_at_dr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
@@ -118,7 +118,7 @@ d_z_d_tr_at_dr_dr_tr (
         * exp (-gamma * pow (Dr, 2))
     ;
 }
-    auto
+    constexpr auto
 d_z_d_dr_at_tr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
@@ -152,7 +152,7 @@ d_z_d_dr_at_tr_dr_tr (
     ;
     return r;
 }
-    auto
+    constexpr auto
 d2_z_d_tr2_at_dr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
@@ -184,7 +184,7 @@ d2_z_d_tr2_at_dr_dr_tr (
         * exp (-gamma * pow (Dr, 2))
     ;
 }
-    auto
+    constexpr auto
 d_z_d_dr_at_tr_d_tr_at_dr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
@@ -218,7 +218,7 @@ d_z_d_dr_at_tr_d_tr_at_dr_dr_tr (
     ;
     return r;
 }
-    auto
+    constexpr auto
 d2_z_d_dr2_at_tr_dr_tr (
       auto const& Dr // reduced_density
     , auto const& Tr // reduced_temperature
@@ -256,7 +256,7 @@ d2_z_d_dr2_at_tr_dr_tr (
 // The pressure (Pa) and its derivatives at density D (kg/m3) and temperature T
 // (K): P = z R T D / M, with z a function of the reduced density
 // Dr = D / Dc and the reduced temperature Tr = Tc / T.
-    auto
+    constexpr auto
 pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -275,7 +275,7 @@ pressure_dt (
         * 1e5
     ;
 }
-    auto
+    constexpr auto
 d_pressure_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -301,7 +301,7 @@ d_pressure_d_density_at_temperature_dt (
         * 1e5
     ;
 }
-    auto
+    constexpr auto
 d_pressure_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -326,7 +326,7 @@ d_pressure_d_temperature_at_density_dt (
         * 1e5
     ;
 }
-    auto
+    constexpr auto
 d2_pressure_d_density2_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -358,7 +358,7 @@ d2_pressure_d_density2_at_temperature_dt (
         / critical_density
     ;
 }
-    auto
+    constexpr auto
 d2_pressure_d_temperature2_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -379,7 +379,7 @@ d2_pressure_d_temperature2_at_density_dt (
         / temperature
     ;
 }
-    auto
+    constexpr auto
 d_pressure_d_density_at_temperature_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -421,7 +421,7 @@ d_pressure_d_density_at_temperature_d_temperature_at_density_dt (
 }
 
 // The derivatives of the density, from those of the pressure.
-    auto
+    constexpr auto
 d_density_d_pressure_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -429,7 +429,7 @@ d_density_d_pressure_at_temperature_dt (
 {
     return 1 / d_pressure_d_density_at_temperature_dt (density, temperature);
 }
-    auto
+    constexpr auto
 d_density_d_temperature_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -440,7 +440,7 @@ d_density_d_temperature_at_pressure_dt (
         / d_pressure_d_density_at_temperature_dt (density, temperature)
     ;
 }
-    auto
+    constexpr auto
 d_density_d_temperature_at_pressure_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -460,7 +460,7 @@ d_density_d_temperature_at_pressure_d_temperature_at_density_dt (
         );
     return - (d2_p_d_t2 * d_p_d_d - d_p_d_t * d2_p_d_d_d_t) / d_p_d_d / d_p_d_d;
 }
-    auto
+    constexpr auto
 d_density_d_temperature_at_pressure_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature

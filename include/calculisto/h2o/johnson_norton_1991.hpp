@@ -16,9 +16,9 @@
     namespace
 calculisto::thermodynamics::h2o::johnson_norton_1991
 {
-    constexpr auto
+    inline constexpr auto
 reference_temperature = 273.15 + 25.; // K
-    constexpr auto
+    inline constexpr auto
 reference_density = 1000.; // kg/m3
 
     namespace
@@ -43,7 +43,7 @@ detail
             + 0.1955210915e2 * reduced_temperature
         ;
     }
-        auto
+        constexpr auto
     k_3 (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -53,7 +53,7 @@ detail
             - 0.6694098645e1 * pow (reduced_temperature, 2)
         ;
     }
-        auto
+        constexpr auto
     k_4 (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -63,13 +63,13 @@ detail
             - 0.2729401652e2
         ;
     }
-        auto
+        constexpr auto
     d_k_1_d_reduced_temperature (auto const& reduced_temperature) noexcept
     {
             using std::pow;
         return - 0.1470333593e2 * pow (reduced_temperature, -2);
     }
-        auto
+        constexpr auto
     d_k_2_d_reduced_temperature (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -78,7 +78,7 @@ detail
             + 0.1955210915e2
         ;
     }
-        auto
+        constexpr auto
     d_k_3_d_reduced_temperature (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -88,7 +88,7 @@ detail
             - 2 * 0.6694098645e1 * reduced_temperature
         ;
     }
-        auto
+        constexpr auto
     d_k_4_d_reduced_temperature (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -97,19 +97,19 @@ detail
             - 0.6887359646e2 * pow (reduced_temperature, -2)
         ;
     }
-        auto
+        constexpr auto
     d2_k_1_d_reduced_temperature2 (auto const& reduced_temperature) noexcept
     {
             using std::pow;
         return 2 * 0.1470333593e2 * pow (reduced_temperature, -3);
     }
-        auto
+        constexpr auto
     d2_k_2_d_reduced_temperature2 (auto const& reduced_temperature) noexcept
     {
             using std::pow;
         return + 2 * 0.2128462733e3 * pow (reduced_temperature, -3);
     }
-        auto
+        constexpr auto
     d2_k_3_d_reduced_temperature2 (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -118,7 +118,7 @@ detail
             - 2 * 0.6694098645e1
         ;
     }
-        auto
+        constexpr auto
     d2_k_4_d_reduced_temperature2 (auto const& reduced_temperature) noexcept
     {
             using std::pow;
@@ -129,7 +129,7 @@ detail
     }
 } // namespace detail
 
-    auto
+    constexpr auto
 relative_permittivity_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -149,7 +149,7 @@ relative_permittivity_dt (
         + k_4 (reduced_temperature) * pow (reduced_density, 4)
     ;
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -168,7 +168,7 @@ d_relative_permittivity_d_density_at_temperature_dt (
         + 4 * k_4 (reduced_temperature) * pow (reduced_density, 3)
     ) / reference_density;
 }
-    auto
+    constexpr auto
 d2_relative_permittivity_d_density2_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -186,7 +186,7 @@ d2_relative_permittivity_d_density2_at_temperature_dt (
         + 12 * k_4 (reduced_temperature) * pow (reduced_density, 2)
     ) / pow (reference_density, 2);
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -209,7 +209,7 @@ d_relative_permittivity_d_temperature_at_density_dt (
         * pow (reduced_density, 4)
     ) / reference_temperature;
 }
-    auto
+    constexpr auto
 d2_relative_permittivity_d_temperature2_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -232,7 +232,7 @@ d2_relative_permittivity_d_temperature2_at_density_dt (
         * pow (reduced_density, 4)
     ) / pow (reference_temperature, 2);
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -257,7 +257,7 @@ d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
         * pow (reduced_density, 3)
     ) / reference_temperature / reference_density;
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_pressure_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -272,7 +272,7 @@ d_relative_permittivity_d_pressure_at_temperature_dt (
           );
 }
 
-    auto
+    constexpr auto
 d_relative_permittivity_d_temperature_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -291,7 +291,7 @@ d_relative_permittivity_d_temperature_at_pressure_dt (
         * d_density_d_temperature_at_pressure
     ;
 }
-    auto
+    constexpr auto
 d2_relative_permittivity_d_temperature2_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature

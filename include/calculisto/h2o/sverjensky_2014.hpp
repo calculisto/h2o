@@ -8,17 +8,17 @@ calculisto::thermodynamics::h2o::sverjensky_2014
     namespace
 detail
 {
-        constexpr auto
+        inline constexpr auto
     a_1 = -1.576377e-3;
-        constexpr auto
+        inline constexpr auto
     a_2 =  6.810288e-2;
-        constexpr auto
+        inline constexpr auto
     a_3 =  7.548755e-1;
-        constexpr auto
+        inline constexpr auto
     b_1 = -8.016651e-5;
-        constexpr auto
+        inline constexpr auto
     b_2 = -6.871618e-2;
-        constexpr auto
+        inline constexpr auto
     b_3 =  4.747973;
 } // namespace detail
 
@@ -26,7 +26,7 @@ detail
 // From the paper:
 // > We emphasize that Eq. (8) is completely empirical and should only be used
 // > between 100 and 1200 °C when the pressure is at least 1.0 kb.
-    auto
+    constexpr auto
 relative_permittivity_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -45,7 +45,7 @@ relative_permittivity_dt (
     return exp (B) * pow (D, A);
 }
 
-    auto
+    constexpr auto
 d_relative_permittivity_d_density_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -63,7 +63,7 @@ d_relative_permittivity_d_density_at_temperature_dt (
     B = b_1 * T + b_2 * sqrt (T) + b_3;
     return exp (B) * A * pow (D, A - 1) * 1e-3;
 }
-    auto
+    constexpr auto
 d2_relative_permittivity_d_density2_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -81,7 +81,7 @@ d2_relative_permittivity_d_density2_at_temperature_dt (
     B = b_1 * T + b_2 * sqrt (T) + b_3;
     return A * (A - 1) * exp (B) * pow (D, A - 2) * 1e-6;
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -103,7 +103,7 @@ d_relative_permittivity_d_temperature_at_density_dt (
     dB = b_1 + b_2 / 2 / sqrt (T);
     return exp (B) * pow (D, A) * (dA * log (D) + dB);
 }
-    auto
+    constexpr auto
 d2_relative_permittivity_d_temperature2_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -133,7 +133,7 @@ d2_relative_permittivity_d_temperature2_at_density_dt (
         * (pow (dA * log (D) + dB, 2) + d2A * log (D) + d2B)
     ;
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -155,7 +155,7 @@ d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
     dB = b_1 + b_2 / 2 / sqrt (T);
     return exp (B) * pow (D, A) / D * (A * (dA * log (D) + dB) + dA) * 1e-3;
 }
-    auto
+    constexpr auto
 d_relative_permittivity_d_pressure_at_temperature_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -170,7 +170,7 @@ d_relative_permittivity_d_pressure_at_temperature_dt (
           );
 }
 
-    auto
+    constexpr auto
 d_relative_permittivity_d_temperature_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature
@@ -189,7 +189,7 @@ d_relative_permittivity_d_temperature_at_pressure_dt (
         * d_density_d_temperature_at_pressure
     ;
 }
-    auto
+    constexpr auto
 d2_relative_permittivity_d_temperature2_at_pressure_dt (
       std::floating_point auto const& density
     , std::floating_point auto const& temperature

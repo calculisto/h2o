@@ -34,6 +34,7 @@ add_executable (tests
     tests.cpp
     test_johnson_norton_1991.cpp
     test_sverjensky_2014.cpp
+    test_test_tools.cpp
     test_uematsu_franck_1980.cpp
     test_zhang_duan_2005.cpp
 )

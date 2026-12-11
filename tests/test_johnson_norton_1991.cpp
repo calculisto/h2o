@@ -1,5 +1,7 @@
 #include <doctest/doctest.h>
+#include "accepts.hpp"
 #include "test_tools.hpp"
+#include <calculisto/finite_difference/finite_difference.hpp>
 #include <calculisto/h2o/johnson_norton_1991.hpp>
 #include <calculisto/iapws/r6.hpp>
 #include <calculisto/iapws/r6_inverse.hpp>
@@ -64,190 +66,190 @@ johnson_norton_1991_argument_types_test
 {
         namespace
     m = h2o::johnson_norton_1991;
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::relative_permittivity_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::relative_permittivity_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::relative_permittivity_dt (x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::relative_permittivity_dt (x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::relative_permittivity_dt (1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d_relative_permittivity_d_density_at_temperature_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d_relative_permittivity_d_density_at_temperature_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d_relative_permittivity_d_density_at_temperature_dt (x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_density_at_temperature_dt (x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_density_at_temperature_dt (1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d_relative_permittivity_d_temperature_at_density_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d_relative_permittivity_d_temperature_at_density_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d_relative_permittivity_d_temperature_at_density_dt (x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_temperature_at_density_dt (x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_temperature_at_density_dt (1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_density2_at_temperature_dt (x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_density2_at_temperature_dt (1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_density_dt (x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_density_dt (1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , x
           )
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , x
           )
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , x
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               x
             , 1.
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_density_at_temperature_d_temperature_at_density_dt (
               1.
             , x
           )
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_pressure_at_temperature_dt (x, 1., 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_pressure_at_temperature_dt (1., x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_pressure_at_temperature_dt (1., 1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, x, x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, x, x)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_temperature_at_pressure_dt (x, 1., 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_temperature_at_pressure_dt (1., x, 1.)
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d_relative_permittivity_d_temperature_at_pressure_dt (1., 1., x)
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           double
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
@@ -257,7 +259,7 @@ johnson_norton_1991_argument_types_test
             , x
           )
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           float
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
@@ -267,7 +269,7 @@ johnson_norton_1991_argument_types_test
             , x
           )
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS (
           long double
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
@@ -277,7 +279,7 @@ johnson_norton_1991_argument_types_test
             , x
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               x
@@ -287,7 +289,7 @@ johnson_norton_1991_argument_types_test
             , 1.
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
@@ -297,7 +299,7 @@ johnson_norton_1991_argument_types_test
             , 1.
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
@@ -307,7 +309,7 @@ johnson_norton_1991_argument_types_test
             , 1.
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
@@ -317,7 +319,7 @@ johnson_norton_1991_argument_types_test
             , 1.
           )
     ));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS (
           int
         , m::d2_relative_permittivity_d_temperature2_at_pressure_dt (
               1.
@@ -337,7 +339,7 @@ johnson_norton_1991_test
         namespace
     r6 = calculisto::thermodynamics::h2o::iapws::r6;
         using
-    calculisto::thermodynamics::h2o::tests::check_derivative;
+    calculisto::finite_difference::check_derivative;
 
     // The model as functions of density and temperature, of doubles.
         auto const
@@ -576,8 +578,6 @@ TEST_CASE("johnson_norton_1991: derivatives at P and T")
 TEST_CASE("johnson_norton_1991: SUPCRT92")
 {
         using namespace johnson_norton_1991_test;
-        using
-    calculisto::thermodynamics::h2o::tests::half_unit;
     for (auto const* table: { &supcrt_data_isotherms, &supcrt_data_isobars })
     for (auto const& [key, states]: *table)
     for (auto const& [key_2, state]: states)
@@ -588,9 +588,9 @@ TEST_CASE("johnson_norton_1991: SUPCRT92")
         CAPTURE(state.P);
             auto const
         tolerance =
-              half_unit (state.e)
+              half_unit (state.e, 6)
             + std::abs (d_epsilon_d_density (density, state.T))
-            * half_unit (state.D) * 1e3
+            * half_unit (state.D, 6) * 1e3
         ;
         CHECK(std::abs (epsilon (density, state.T) - state.e) <= tolerance);
     }

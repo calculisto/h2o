@@ -1133,7 +1133,7 @@ TEST_CASE("sverjensky_2014: densities of Table 2a")
 {
         using namespace sverjensky_2014_test;
         constexpr auto
-    half_unit = 0.0005; // g/cm3
+    half_unit_of_density = 0.0005; // g/cm3
     for (auto const& [T, P, D]: table_2a)
     {
             auto const
@@ -1145,7 +1145,7 @@ TEST_CASE("sverjensky_2014: densities of Table 2a")
             auto const
         density =
             zhang_duan_2005_inverse::density_pt (pressure, temperature) / 1e3;
-        CHECK(std::abs (density - D) <= half_unit);
+        CHECK(within_relative (density, D, 0., half_unit_of_density));
             auto const
         molar_volume = zhang_duan_2005_inverse::molar_volume_pt (
               pressure
@@ -1156,8 +1156,8 @@ TEST_CASE("sverjensky_2014: densities of Table 2a")
         {
             return zhang_duan_2005::molar_mass / d * 1e-6;
         };
-        CHECK(molar_volume >= molar_volume_of (D + half_unit));
-        CHECK(molar_volume <= molar_volume_of (D - half_unit));
+        CHECK(molar_volume >= molar_volume_of (D + half_unit_of_density));
+        CHECK(molar_volume <= molar_volume_of (D - half_unit_of_density));
     }
 }
 
@@ -1185,9 +1185,12 @@ TEST_CASE("sverjensky_2014: epsilon of Table 2b")
             + std::abs (d_epsilon_d_density (density, temperature))
             * density * 1e-5
         ;
-            auto const
-        error = epsilon (density, temperature) - expected;
-        CHECK(std::abs (error) <= tolerance);
+        CHECK(within_relative (
+              epsilon (density, temperature)
+            , expected
+            , 0.
+            , tolerance
+        ));
     }
 }
 // vim: foldmethod=marker

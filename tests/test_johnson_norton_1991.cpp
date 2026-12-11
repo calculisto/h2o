@@ -592,7 +592,12 @@ TEST_CASE("johnson_norton_1991: SUPCRT92")
             + std::abs (d_epsilon_d_density (density, state.T))
             * half_unit (state.D, 6) * 1e3
         ;
-        CHECK(std::abs (epsilon (density, state.T) - state.e) <= tolerance);
+        CHECK(within_relative (
+              epsilon (density, state.T)
+            , state.e
+            , 0.
+            , tolerance
+        ));
     }
 }
 // vim: foldmethod=marker

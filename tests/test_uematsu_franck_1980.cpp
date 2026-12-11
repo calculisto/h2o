@@ -593,10 +593,7 @@ TEST_CASE("uematsu_franck_1980: table of the release")
     {
         CAPTURE(T);
         CAPTURE(P);
-        CHECK(
-               epsilon_pt (P * 1e6, T)
-            == doctest::Approx { expected }.epsilon (3e-3)
-        );
+        CHECK(within_relative (epsilon_pt (P * 1e6, T), expected, 3e-3));
     }
 }
 // vim: foldmethod=marker

@@ -912,7 +912,7 @@ TEST_CASE("zhang_duan_2005: Table 6")
     }
         auto const
     average = sum / static_cast <double> (table_6.size ());
-    CHECK(std::abs (average - 0.27e-2) <= 0.005e-2);
+    CHECK(within_half_unit (100 * average, 0.27, 2));
 }
 
 // The density is found on the liquid branch of the isotherm: before, Newton's
@@ -950,10 +950,12 @@ TEST_CASE("zhang_duan_2005 liquid branch")
         );
         // Within the noise of the pressure (measured: 5 epsilons of
         // density + pressure / slope at most in the range of the model).
-        CHECK(
-               std::fabs (density - expected)
-            <= 16 * limits::epsilon () * (density + pressure / slope)
-        );
+        CHECK(within_relative (
+              density
+            , expected
+            , 0.
+            , 16 * limits::epsilon () * (density + pressure / slope)
+        ));
         CHECK(
                molar_volume_pt (pressure, temperature)
             == molar_mass * 1e-3 / density
@@ -978,10 +980,12 @@ TEST_CASE("zhang_duan_2005 liquid branch")
                     , temperature
                 );
                 CHECK(slope > 0);
-                CHECK(
-                       std::fabs (pressure_dt (density, temperature) - pressure)
-                    <= 16 * limits::epsilon () * (density * slope + pressure)
-                );
+                CHECK(within_relative (
+                      pressure_dt (density, temperature)
+                    , pressure
+                    , 0.
+                    , 16 * limits::epsilon () * (density * slope + pressure)
+                ));
             }
             catch (no_liquid_root_e <double> const&)
             {

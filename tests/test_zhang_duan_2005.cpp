@@ -1,10 +1,14 @@
 #include <doctest/doctest.h>
 #include "test_tools.hpp"
 #include <calculisto/h2o/zhang_duan_2005.hpp>
+#include <calculisto/h2o/zhang_duan_2005_inverse.hpp>
 #include <cmath>
 #include <limits>
 #include <vector>
     using namespace calculisto::thermodynamics::h2o::zhang_duan_2005;
+    using namespace calculisto::thermodynamics::h2o::zhang_duan_2005_inverse;
+    namespace
+h2o = calculisto::thermodynamics::h2o;
 
     struct
 table_6_entry_t
@@ -288,6 +292,8 @@ zhang_duan_2005_noexcept_test
 {
         namespace
     m = calculisto::thermodynamics::h2o::zhang_duan_2005;
+        namespace
+    inverse = calculisto::thermodynamics::h2o::zhang_duan_2005_inverse;
     static_assert (noexcept (m::pressure_dt (1000., 300.)));
     static_assert (noexcept (
         m::d_pressure_d_density_at_temperature_dt (1000., 300.)
@@ -325,8 +331,8 @@ zhang_duan_2005_noexcept_test
             , 300.
         )
     ));
-    static_assert (not noexcept (m::density_pt (1e5, 300.)));
-    static_assert (not noexcept (m::molar_volume_pt (1e5, 300.)));
+    static_assert (not noexcept (inverse::density_pt (1e5, 300.)));
+    static_assert (not noexcept (inverse::molar_volume_pt (1e5, 300.)));
 } // namespace zhang_duan_2005_noexcept_test
 
 // The functions take floating-point arguments only.
@@ -335,6 +341,8 @@ zhang_duan_2005_argument_types_test
 {
         namespace
     m = calculisto::thermodynamics::h2o::zhang_duan_2005;
+        namespace
+    inverse = calculisto::thermodynamics::h2o::zhang_duan_2005_inverse;
     static_assert (CALCULISTO_HKF_ACCEPTS (double, m::pressure_dt (x, x)));
     static_assert (CALCULISTO_HKF_ACCEPTS (float, m::pressure_dt (x, x)));
     static_assert (CALCULISTO_HKF_ACCEPTS (long double, m::pressure_dt (x, x)));
@@ -565,50 +573,65 @@ zhang_duan_2005_argument_types_test
             , x
           )
     ));
-    static_assert (CALCULISTO_HKF_ACCEPTS (double, m::density_pt (x, x)));
-    static_assert (CALCULISTO_HKF_ACCEPTS (float, m::density_pt (x, x)));
-    static_assert (CALCULISTO_HKF_ACCEPTS (long double, m::density_pt (x, x)));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (int, m::density_pt (x, 1.)));
-    static_assert (not CALCULISTO_HKF_ACCEPTS (int, m::density_pt (1., x)));
-    static_assert (CALCULISTO_HKF_ACCEPTS (double, m::molar_volume_pt (x, x)));
-    static_assert (CALCULISTO_HKF_ACCEPTS (float, m::molar_volume_pt (x, x)));
+    static_assert (CALCULISTO_HKF_ACCEPTS (double, inverse::density_pt (x, x)));
+    static_assert (CALCULISTO_HKF_ACCEPTS (float, inverse::density_pt (x, x)));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::molar_volume_pt (x, x)
+        , inverse::density_pt (x, x)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::molar_volume_pt (x, 1.)
+        , inverse::density_pt (x, 1.)
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           int
-        , m::molar_volume_pt (1., x)
+        , inverse::density_pt (1., x)
+    ));
+    static_assert (CALCULISTO_HKF_ACCEPTS (
+          double
+        , inverse::molar_volume_pt (x, x)
+    ));
+    static_assert (CALCULISTO_HKF_ACCEPTS (
+          float
+        , inverse::molar_volume_pt (x, x)
+    ));
+    static_assert (CALCULISTO_HKF_ACCEPTS (
+          long double
+        , inverse::molar_volume_pt (x, x)
+    ));
+    static_assert (not CALCULISTO_HKF_ACCEPTS (
+          int
+        , inverse::molar_volume_pt (x, 1.)
+    ));
+    static_assert (not CALCULISTO_HKF_ACCEPTS (
+          int
+        , inverse::molar_volume_pt (1., x)
     ));
     // The options and the info of Brent's method.
     static_assert (CALCULISTO_HKF_ACCEPTS (
           double
-        , m::density_pt (x, x, m::info::evaluations)
+        , inverse::density_pt (x, x, inverse::info::evaluations)
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           long double
-        , m::density_pt (
+        , inverse::density_pt (
               x
             , x
             , calculisto::root_finding::brent_options_t <
                   long double
                 , long double
               > {}
-            , m::info::convergence
+            , inverse::info::convergence
           )
     ));
     static_assert (CALCULISTO_HKF_ACCEPTS (
           float
-        , m::molar_volume_pt (x, x, m::info::evaluations)
+        , inverse::molar_volume_pt (x, x, inverse::info::evaluations)
     ));
     // Options of the type of the computation only.
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           double
-        , m::density_pt (
+        , inverse::density_pt (
               x
             , x
             , calculisto::root_finding::brent_options_t <float, float> {}
@@ -616,14 +639,14 @@ zhang_duan_2005_argument_types_test
     ));
     static_assert (not CALCULISTO_HKF_ACCEPTS (
           double
-        , m::molar_volume_pt (
+        , inverse::molar_volume_pt (
               x
             , x
             , calculisto::root_finding::brent_options_t <
                   long double
                 , long double
               > {}
-            , m::info::evaluations
+            , inverse::info::evaluations
           )
     ));
 } // namespace zhang_duan_2005_argument_types_test
@@ -727,7 +750,7 @@ zhang_duan_2005_test
 TEST_CASE("zhang_duan_2005: derivatives of z")
 {
         using namespace zhang_duan_2005_test;
-        using namespace detail;
+        using namespace h2o::zhang_duan_2005::detail;
     for (auto const temperature: temperatures)
     for (auto const density: densities)
     {
@@ -975,7 +998,10 @@ TEST_CASE("zhang_duan_2005 liquid branch")
         auto const
     [density, info] = density_pt (1e8, 273.15, info::evaluations);
         auto const
-    bracket = detail::liquid_bracket_pt (1e8, 273.15);
+    bracket = h2o::zhang_duan_2005_inverse::detail::liquid_bracket_pt (
+          1e8
+        , 273.15
+    );
         auto const
     [same_density, brent_info] = calculisto::root_finding::brent (
           [] (double d) { return pressure_dt (d, 273.15) - 1e8; }

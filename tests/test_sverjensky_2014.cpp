@@ -2,6 +2,7 @@
 #include "test_tools.hpp"
 #include <calculisto/h2o/sverjensky_2014.hpp>
 #include <calculisto/h2o/zhang_duan_2005.hpp>
+#include <calculisto/h2o/zhang_duan_2005_inverse.hpp>
 #include <cmath>
 #include <vector>
 
@@ -940,6 +941,9 @@ sverjensky_2014_test
     m = h2o::sverjensky_2014;
         namespace
     zhang_duan_2005 = calculisto::thermodynamics::h2o::zhang_duan_2005;
+        namespace
+    zhang_duan_2005_inverse =
+        calculisto::thermodynamics::h2o::zhang_duan_2005_inverse;
         using
     calculisto::thermodynamics::h2o::tests::check_derivative;
 
@@ -984,7 +988,7 @@ sverjensky_2014_test
         auto const
     density_pt = [] (double P, double T)
     {
-        return zhang_duan_2005::density_pt (P, T);
+        return zhang_duan_2005_inverse::density_pt (P, T);
     };
         auto const
     epsilon_pt = [] (double P, double T)
@@ -1137,10 +1141,14 @@ TEST_CASE("sverjensky_2014: densities of Table 2a")
         CAPTURE(temperature);
         CAPTURE(pressure);
             auto const
-        density = zhang_duan_2005::density_pt (pressure, temperature) / 1e3;
+        density =
+            zhang_duan_2005_inverse::density_pt (pressure, temperature) / 1e3;
         CHECK(std::abs (density - D) <= half_unit);
             auto const
-        molar_volume = zhang_duan_2005::molar_volume_pt (pressure, temperature);
+        molar_volume = zhang_duan_2005_inverse::molar_volume_pt (
+              pressure
+            , temperature
+        );
             auto const
         molar_volume_of = [] (double d) // g/cm3 -> m3/mol
         {

@@ -29,9 +29,10 @@ jobs:
             preset: clang-cl
     steps:
       - uses: actions/checkout@v5
-      # The default g++ of Ubuntu 24.04, 13.3, rejects zhang_duan_2005's
-      # density_pt (p, t) ("info_tag_t's copy constructor used before its
-      # definition"): use g++ 14, also installed, under the preset's name.
+      # The default g++ of Ubuntu 24.04, 13.3, rejects
+      # zhang_duan_2005_inverse::density_pt (p, t) ("info_tag_t's copy
+      # constructor used before its definition"): use g++ 14, also installed,
+      # under the preset's name.
       - name: Use g++ 14
         if: matrix.preset == 'gcc'
         run: |

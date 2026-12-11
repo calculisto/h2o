@@ -8,7 +8,10 @@ Johnson and Norton (1991), Sverjensky et al. (2014), and Uematsu and Franck
 The headers are in `include/calculisto/h2o`, and the names in
 `calculisto::thermodynamics::h2o`, a namespace for each model:
 - `zhang_duan_2005.hpp`: the equation of state of water of Zhang and Duan
-  (2005) (`zhang_duan_2005`).
+  (2005), in density and temperature (`zhang_duan_2005`);
+  `zhang_duan_2005_inverse.hpp`: the density and the molar volume, in
+  pressure and temperature, found by Brent's method
+  (`zhang_duan_2005_inverse`).
 - `johnson_norton_1991.hpp`, `sverjensky_2014.hpp`, `uematsu_franck_1980.hpp`:
   dielectric constants of water, in density and temperature
   (`johnson_norton_1991`, ...).
@@ -34,7 +37,7 @@ main ()
         auto const
     T = 273.15 + 500.; // K
         auto const
-    density = h2o::zhang_duan_2005::density_pt (500e6, T);
+    density = h2o::zhang_duan_2005_inverse::density_pt (500e6, T);
     std::printf (
           "density: %.2f kg/m3, dielectric constant: %.3f\n"
         , density
@@ -45,8 +48,8 @@ main ()
 prints `density: 866.60 kg/m3, dielectric constant: 19.370`.
 
 ## Dependencies
-- A C++20 compiler. gcc 13 rejects the functions of `zhang_duan_2005` that find
-  the density (`density_pt (p, t)`).
+- A C++20 compiler. gcc 13 rejects the functions that find the density
+  (`zhang_duan_2005_inverse::density_pt (p, t)`).
 - The [root_finding][root_finding] library, version 0.2, with its
   dependency, the [automatic_differentiation][ad] library. With CMake, if
   they aren't installed, CMake downloads them.

@@ -304,46 +304,46 @@ zhang_duan_2005_inverse_argument_types_test
 {
         namespace
     inverse = calculisto::thermodynamics::h2o::zhang_duan_2005_inverse;
-    static_assert (CALCULISTO_H2O_ACCEPTS (double, inverse::density_pt (x, x)));
-    static_assert (CALCULISTO_H2O_ACCEPTS (float, inverse::density_pt (x, x)));
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(double, inverse::density_pt (x, x)));
+    static_assert (CALCULISTO_H2O_ACCEPTS(float, inverse::density_pt (x, x)));
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           long double
         , inverse::density_pt (x, x)
     ));
-    static_assert (not CALCULISTO_H2O_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS(
           int
         , inverse::density_pt (x, 1.)
     ));
-    static_assert (not CALCULISTO_H2O_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS(
           int
         , inverse::density_pt (1., x)
     ));
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           double
         , inverse::molar_volume_pt (x, x)
     ));
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           float
         , inverse::molar_volume_pt (x, x)
     ));
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           long double
         , inverse::molar_volume_pt (x, x)
     ));
-    static_assert (not CALCULISTO_H2O_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS(
           int
         , inverse::molar_volume_pt (x, 1.)
     ));
-    static_assert (not CALCULISTO_H2O_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS(
           int
         , inverse::molar_volume_pt (1., x)
     ));
     // The options and the info of Brent's method.
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           double
         , inverse::density_pt (x, x, inverse::info::evaluations)
     ));
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           long double
         , inverse::density_pt (
               x
@@ -355,12 +355,12 @@ zhang_duan_2005_inverse_argument_types_test
             , inverse::info::convergence
           )
     ));
-    static_assert (CALCULISTO_H2O_ACCEPTS (
+    static_assert (CALCULISTO_H2O_ACCEPTS(
           float
         , inverse::molar_volume_pt (x, x, inverse::info::evaluations)
     ));
     // Options of the type of the computation only.
-    static_assert (not CALCULISTO_H2O_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS(
           double
         , inverse::density_pt (
               x
@@ -368,7 +368,7 @@ zhang_duan_2005_inverse_argument_types_test
             , calculisto::root_finding::brent_options_t <float, float> {}
           )
     ));
-    static_assert (not CALCULISTO_H2O_ACCEPTS (
+    static_assert (not CALCULISTO_H2O_ACCEPTS(
           double
         , inverse::molar_volume_pt (
               x
